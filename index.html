@@ -31,9 +31,9 @@ body{overflow:hidden}
 .world .scene path.ln{stroke-dasharray:1;stroke-dashoffset:1}
 #main.show .world .scene path.ln{animation:pen var(--dur) var(--dl) ease-in-out forwards;animation-delay:calc(var(--dl) + 1.6s)}
 @keyframes pen{to{stroke-dashoffset:0}}
-/* tablets held upright: lift the two cities into the middle of the screen instead of leaving a big empty sky */
-@media (max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.worlds{bottom:16vh}.city{top:8px}}
-@media (max-aspect-ratio:3/5){.worlds{grid-template-columns:1fr;gap:10px;max-width:none}.world svg{max-height:27vh}.city{margin-top:-10px;top:-14px}}
+/* screens held upright (tablets and phones): keep the cities side by side, lifted into the middle of the screen */
+@media (max-aspect-ratio:1/1){.worlds{bottom:16vh}.city{top:8px}}
+@media (max-aspect-ratio:3/5){.city{font-size:.95rem}.city span{font-size:.7em;letter-spacing:.02em}}
 .star{opacity:0}
 #main.show .star{animation:twinkle 3.2s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
@@ -202,12 +202,6 @@ function placeCouple(){if(!couple.budapest||!couple.amman)return;
   const xb=WALK.budapest.far+(WALK.budapest.meet-WALK.budapest.far)*p, xa=WALK.amman.far+(WALK.amman.meet-WALK.amman.far)*p;
   couple.budapest.img.style.transform=`translateX(${xb}px)`;couple.amman.img.style.transform=`translateX(${xa}px)`;
 }
-// side by side the two cities always meet in the middle; stacked (phones) each one is centred
-const stacked=matchMedia('(max-aspect-ratio:3/5)');
-function layout(){const st=stacked.matches;
-  document.getElementById('budapest').setAttribute('preserveAspectRatio',st?'xMidYMax meet':'xMaxYMax meet');
-  document.getElementById('amman').setAttribute('preserveAspectRatio',st?'xMidYMax meet':'xMinYMax meet');}
-layout();stacked.addEventListener?.('change',layout);
 setInterval(placeCouple,6e4);
 function budapest(svg){drawPrint(svg,'budapest');drawPerson(svg,'budapest');}
 function amman(svg){drawPrint(svg,'amman');drawPerson(svg,'amman');}
